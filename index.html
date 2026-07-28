@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chaitanya Thakur — Data Science Portfolio</title>
+<style>
+  :root{
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Inter', -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+  }
+  @font-face{font-family:'Fraunces';src:local('Georgia');}
+
+  /* ---------- DARK THEME (default) ---------- */
+  html[data-theme="dark"]{
+    --bg: #060f24;
+    --bg-2: #0c1c3f;
+    --panel: rgba(111,168,255,0.055);
+    --blue: #2f6fed;
+    --sky: #6fa8ff;
+    --gold: #e8a33d;
+    --ink: #eef2fa;
+    --ink-dim: rgba(238,242,250,0.72);
+    --ink-faint: rgba(238,242,250,0.5);
+    --line: rgba(111,168,255,0.2);
+    --canvas-dot: 111,168,255;
+    --paper-card: rgba(111,168,255,0.06);
+    --shadow: 0 30px 60px rgba(0,0,0,0.45);
+  }
+  /* ---------- LIGHT THEME ---------- */
+  html[data-theme="light"]{
+    --bg: #f6f8fc;
+    --bg-2: #ffffff;
+    --panel: rgba(10,21,48,0.035);
+    --blue: #1e56d6;
+    --sky: #1e56d6;
+    --gold: #b9740e;
+    --ink: #0a1530;
+    --ink-dim: rgba(10,21,48,0.72);
+    --ink-faint: rgba(10,21,48,0.52);
+    --line: rgba(10,21,48,0.12);
+    --canvas-dot: 30,86,214;
+    --paper-card: rgba(30,86,214,0.05);
+    --shadow: 0 24px 48px rgba(20,40,90,0.12);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height:1.6;
+    overflow-x:hidden;
+    transition: background .35s ease, color .35s ease;
+  }
+  a{color:inherit;}
+
+  #netCanvas{position:fixed;inset:0;z-index:0;opacity:0.5;}
+
+  .wrap{max-width:1000px;margin:0 auto;padding:0 28px;position:relative;z-index:1;}
+
+  nav{
+    position:sticky;top:0;z-index:30;
+    backdrop-filter:blur(10px);
+    background:color-mix(in srgb, var(--bg) 78%, transparent);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px;gap:18px;}
+  .brand{font-family:var(--font-mono);font-size:0.95rem;letter-spacing:0.05em;color:var(--sky);white-space:nowrap;}
+  .brand b{color:var(--ink);}
+  .navlinks{display:flex;gap:26px;font-size:0.9rem;align-items:center;}
+  .navlinks a.section-link{color:var(--ink);opacity:0.75;text-decoration:none;transition:opacity .2s;}
+  .navlinks a.section-link:hover{opacity:1;color:var(--sky);}
+  .nav-right{display:flex;align-items:center;gap:12px;}
+
+  /* theme toggle */
+  .theme-toggle{
+    width:38px;height:38px;border-radius:50%;border:1px solid var(--line);
+    background:var(--panel);display:flex;align-items:center;justify-content:center;
+    cursor:pointer;flex-shrink:0;transition:border-color .2s;
+  }
+  .theme-toggle:hover{border-color:var(--sky);}
+  .theme-toggle svg{width:17px;height:17px;stroke:var(--ink);}
+
+  .icon-link{
+    width:38px;height:38px;border-radius:50%;border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    transition:border-color .2s, background .2s;text-decoration:none;
+  }
+  .icon-link:hover{border-color:var(--sky);background:var(--panel);}
+  .icon-link svg{width:17px;height:17px;fill:var(--ink);}
+
+  header.hero{padding:100px 0 70px;position:relative;}
+  .eyebrow{
+    font-family:var(--font-mono);color:var(--sky);font-size:0.8rem;
+    letter-spacing:0.15em;text-transform:uppercase;margin-bottom:22px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:'';width:28px;height:1px;background:var(--sky);}
+  h1.title{
+    font-family:var(--font-display);font-weight:600;
+    font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.05;letter-spacing:-0.02em;
+    color:var(--ink);
+  }
+  h1.title em{font-style:italic;color:var(--gold);}
+  .subtitle{
+    margin-top:26px;max-width:600px;font-size:1.15rem;color:var(--ink-dim);
+  }
+  .hero-actions{display:flex;gap:16px;margin-top:38px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;padding:13px 26px;
+    border-radius:3px;font-size:0.9rem;font-weight:600;letter-spacing:0.02em;
+    text-decoration:none;cursor:pointer;border:1px solid transparent;
+    transition:transform .15s, background .2s, border-color .2s, color .2s;
+    font-family:var(--font-body);
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--blue);color:#fff;}
+  .btn-primary:hover{background:var(--sky);}
+  .btn-gold{background:var(--gold);color:#1a1002;}
+  .btn-gold:hover{filter:brightness(1.08);}
+  .btn-ghost{border-color:var(--line);color:var(--ink);background:transparent;}
+  .btn-ghost:hover{border-color:var(--sky);color:var(--sky);}
+
+  /* recruiter stat strip */
+  .stat-strip{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+    margin-top:56px;border:1px solid var(--line);border-radius:4px;overflow:hidden;
+  }
+  .stat{padding:20px 18px;border-right:1px solid var(--line);}
+  .stat:last-child{border-right:none;}
+  .stat .num{font-family:var(--font-display);font-size:1.7rem;color:var(--gold);font-weight:600;}
+  .stat .label{font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.06em;margin-top:4px;}
+
+  section{padding:80px 0;border-top:1px solid var(--line);position:relative;}
+  .section-head{display:flex;align-items:baseline;gap:16px;margin-bottom:44px;}
+  .section-num{font-family:var(--font-mono);color:var(--sky);font-size:0.85rem;}
+  h2{
+    font-family:var(--font-display);font-size:clamp(1.6rem,3vw,2.2rem);
+    color:var(--ink);font-weight:600;letter-spacing:-0.01em;
+  }
+
+  .project{
+    display:grid;grid-template-columns:120px 1fr;gap:28px;
+    padding:30px 0;border-bottom:1px solid var(--line);
+  }
+  .project:last-child{border-bottom:none;}
+  .project-year{font-family:var(--font-mono);color:var(--sky);font-size:0.85rem;padding-top:4px;}
+  .project h3{font-family:var(--font-display);font-size:1.35rem;color:var(--ink);margin-bottom:10px;font-weight:600;display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;}
+  .project-tag{
+    font-family:var(--font-mono);font-size:0.66rem;letter-spacing:0.06em;text-transform:uppercase;
+    color:var(--gold);border:1px solid var(--gold);padding:3px 9px;border-radius:20px;
+    font-weight:500;vertical-align:middle;
+  }
+  .project p{color:var(--ink-dim);font-size:0.98rem;max-width:640px;}
+  .project a.link{
+    display:inline-block;margin-top:12px;font-family:var(--font-mono);font-size:0.82rem;
+    color:var(--sky);text-decoration:none;border-bottom:1px solid var(--sky);
+  }
+  .project a.link:hover{color:var(--gold);border-color:var(--gold);}
+
+  .entry{margin-bottom:30px;}
+  .entry-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+  .entry-role{font-family:var(--font-display);font-size:1.15rem;color:var(--ink);font-weight:600;}
+  .entry-date{font-family:var(--font-mono);font-size:0.8rem;color:var(--sky);}
+  .entry p, .entry ul{color:var(--ink-dim);font-size:0.95rem;}
+  .entry ul{padding-left:20px;margin-top:8px;}
+  .entry li{margin-bottom:6px;}
+
+  .skill-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;}
+  .skill-cat h4{font-family:var(--font-mono);color:var(--sky);font-size:0.8rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:14px;}
+  .pill-row{display:flex;flex-wrap:wrap;gap:9px;}
+  .pill{
+    border:1px solid var(--line);padding:7px 14px;border-radius:2px;
+    font-size:0.85rem;color:var(--ink);background:var(--paper-card);
+  }
+
+  .edu-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:18px 0;border-bottom:1px solid var(--line);}
+  .edu-row:last-child{border-bottom:none;}
+  .edu-school{font-weight:600;color:var(--ink);}
+  .edu-detail{color:var(--ink-dim);font-size:0.9rem;}
+  .edu-year{font-family:var(--font-mono);font-size:0.8rem;color:var(--sky);}
+
+  .resume-box{
+    border:1px solid var(--line);padding:36px;border-radius:4px;
+    background:var(--paper-card);display:flex;justify-content:space-between;
+    align-items:center;flex-wrap:wrap;gap:24px;
+  }
+  .resume-box .left h3{font-family:var(--font-display);color:var(--ink);font-size:1.25rem;margin-bottom:8px;}
+  .resume-box .left p{color:var(--ink-dim);font-size:0.92rem;max-width:420px;}
+
+  .hero-grid{display:grid;grid-template-columns:1.3fr 0.9fr;gap:40px;align-items:center;}
+  .polaroid{
+    background:var(--bg-2);padding:14px 14px 60px;border-radius:2px;
+    transform:rotate(2deg);box-shadow:var(--shadow);
+    max-width:340px;margin-left:auto;border:1px solid var(--line);
+  }
+  .polaroid img{width:100%;display:block;object-fit:cover;aspect-ratio:4/5;background:#dde6f5;}
+
+  #contact{background:var(--bg-2);border-top:1px solid var(--line);padding:100px 0;}
+  #contact .eyebrow-row{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:36px;}
+  #contact .tag{font-family:var(--font-mono);font-size:0.8rem;color:var(--gold);}
+  .contact-headline{
+    font-family:var(--font-display);font-weight:600;color:var(--ink);
+    font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.15;letter-spacing:-0.01em;max-width:780px;
+  }
+  .contact-headline .accent{color:var(--blue);}
+  .contact-links{display:flex;gap:22px;flex-wrap:wrap;align-items:center;margin-top:36px;}
+  .contact-email{
+    font-family:var(--font-body);
+    font-size:1.3rem;color:var(--ink);text-decoration:none;
+    border-bottom:2px solid var(--blue);padding-bottom:4px;
+  }
+  .contact-email:hover{color:var(--blue);}
+  .contact-pill{
+    display:inline-flex;align-items:center;gap:9px;padding:11px 20px;border-radius:30px;
+    border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:0.92rem;
+    transition:border-color .2s, background .2s;
+  }
+  .contact-pill:hover{border-color:var(--blue);background:var(--paper-card);}
+  .contact-pill svg{width:16px;height:16px;fill:var(--blue);}
+
+  footer{padding:50px 0 70px;text-align:center;color:var(--ink-faint);font-size:0.85rem;}
+  footer a{color:var(--sky);text-decoration:none;}
+
+  @media(max-width:800px){
+    .hero-grid{grid-template-columns:1fr;}
+    .polaroid{margin:0 auto;}
+    .stat-strip{grid-template-columns:1fr 1fr;}
+    .stat{border-bottom:1px solid var(--line);}
+  }
+  @media(max-width:640px){
+    .project{grid-template-columns:1fr;}
+    .skill-grid{grid-template-columns:1fr;}
+    .resume-box{flex-direction:column;align-items:flex-start;}
+    .navlinks a.section-link{display:none;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="netCanvas"></canvas>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><b>CT</b> / data.science</div>
+    <div class="navlinks">
+      <a class="section-link" href="#projects">Work</a>
+      <a class="section-link" href="#skills">Skills</a>
+      <a class="section-link" href="#experience">Experience</a>
+      <a class="section-link" href="#contact">Contact</a>
+    </div>
+    <div class="nav-right">
+      <a class="icon-link" href="https://www.linkedin.com/in/chaitanya-thakur-417777346/" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn">
+        <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.58c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.11 20.45H3.55V9h3.56v11.45z"/></svg>
+      </a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark mode" title="Toggle theme">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></svg>
+      </button>
+      <a href="#resume" class="btn btn-ghost" style="padding:9px 20px;">Resume</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">B.Tech Data Science · MPSTME, NMIMS Mumbai · Open to Work</div>
+      <h1 class="title">Chaitanya<br>C. Thakur<br><em>builds with data.</em></h1>
+      <p class="subtitle">Data science student researching document intelligence, NLP, and computer vision — from summarizing Supreme Court judgments to reading emotion off a face in real time.</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">View my work</a>
+        <a href="https://www.linkedin.com/in/chaitanya-thakur-417777346/" target="_blank" rel="noopener" class="btn btn-gold">Connect on LinkedIn</a>
+        <a href="#resume" class="btn btn-ghost">Resume</a>
+      </div>
+      <div class="stat-strip">
+        <div class="stat"><div class="num">3.97</div><div class="label">CGPA / 4.0</div></div>
+        <div class="stat"><div class="num">4+</div><div class="label">ML / NLP projects</div></div>
+        <div class="stat"><div class="num">1</div><div class="label">AI research internship</div></div>
+        <div class="stat"><div class="num">2027</div><div class="label">expected graduation</div></div>
+      </div>
+    </div>
+    <div class="polaroid">
+      <img src="photo3.png" alt="Chaitanya Thakur">
+    </div>
+  </div>
+</header>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num">01</span><h2>Projects</h2></div>
+
+    <div class="project">
+      <div class="project-year">2026</div>
+      <div>
+        <h3>Legal Document Summarization <span class="project-tag">Capstone Project</span></h3>
+        <p>Compared four summarization models — TF-IDF, TextRank, BART, and T5 — across 1,999 Indian Supreme Court judgments, scored with ROUGE, BERTScore, and a blinded human evaluation. Built a PDF/OCR ingestion and document-classification pipeline (spaCy, Tesseract, OpenCV) reaching 97% accuracy. Abstractive models were rated highest by human raters despite lower ROUGE scores — a gap confirmed with statistical significance testing.</p>
+        <a class="link" href="https://github.com/chaitanyathakur14/lexvision_site" target="_blank">github.com/chaitanyathakur14/lexvision_site →</a>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-year">2025</div>
+      <div>
+        <h3>GPT Analyzer</h3>
+        <p>A Django web app that scores ChatGPT conversations for sentiment, topic clustering, semantic similarity, repetition, and response quality — combining SVM, KNN, LDA, K-Means, hierarchical clustering, PCA, and an ANN-inspired scoring layer. Deployed on Render.</p>
+        <a class="link" href="https://github.com/chaitanyathakur14/gchat_analyzer/" target="_blank">github.com/chaitanyathakur14/gchat_analyzer →</a>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-year">2025</div>
+      <div>
+        <h3>Emotions Assessment Platform</h3>
+        <p>Real-time facial emotion detection (CNN, OpenCV) across seven categories, paired with a personality assessment module and an AI chat feature trained on localized Mumbai-specific data. Added gamified cognitive tasks to measure emotional resilience and behavioral patterns.</p>
+        <a class="link" href="https://github.com/chaitanyathakur14/emoanalyzer" target="_blank">github.com/chaitanyathakur14/emoanalyzer →</a>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-year">2025</div>
+      <div>
+        <h3>Indian Road Accident Tableau</h3>
+        <p>Visualized nationwide road accident data in Tableau to surface patterns in severity, time of day, weather, and police response — built to sharpen traffic-safety decision-making.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num">02</span><h2>Experience & Leadership</h2></div>
+
+    <div class="entry">
+      <div class="entry-top">
+        <span class="entry-role">AI Research Intern — Agnirva</span>
+        <span class="entry-date">Jun 2025 – Jul 2025</span>
+      </div>
+      <ul>
+        <li>Completed an AI internship at Agnirva, a DPIIT-recognised startup, researching AI systems and producing structured technical reports on AI-driven task analysis.</li>
+        <li>Synthesized research findings into presentation-ready deliverables, communicating complex technical concepts clearly to non-technical stakeholders.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-top">
+        <span class="entry-role">Sub-Head (Technical) — Data Mavericks, NMIMS</span>
+        <span class="entry-date">Aug 2024 – Present</span>
+      </div>
+      <p>Leading a technical team organizing hackathons, coding competitions, and workshops; overseeing end-to-end project development, technical strategy, and mentoring for NMIMS's student developer community.</p>
+    </div>
+
+    <div class="entry">
+      <div class="entry-top">
+        <span class="entry-role">Community Service Volunteer — Rise Network Clinic</span>
+        <span class="entry-date">May 2024 – Jun 2024</span>
+      </div>
+      <p>Managed clinic administrative operations and digitized patient records, improving record-keeping efficiency and supporting quality patient care.</p>
+    </div>
+
+    <div class="entry">
+      <div class="entry-top">
+        <span class="entry-role">Executive — Enactus MPSTME</span>
+        <span class="entry-date">2023 – 2024</span>
+      </div>
+      <p>Drove sustainable social entrepreneurship initiatives empowering local artisans.</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num">03</span><h2>Skills</h2></div>
+    <div class="skill-grid">
+      <div class="skill-cat">
+        <h4>Technical</h4>
+        <div class="pill-row">
+          <span class="pill">Python</span></span>
+          <span class="pill">R</span><span class="pill">SQL</span><span class="pill">HTML/CSS</span>
+          <span class="pill">TensorFlow</span><span class="pill">Keras</span><span class="pill">OpenCV</span>
+          <span class="pill">Django</span><span class="pill">Scikit-learn</span><span class="pill">Pandas</span>
+          <span class="pill">NumPy</span><span class="pill">Tableau</span><span class="pill">MS Excel</span>
+          <span class="pill">Android Studio</span><span class="pill">AWS Fundamentals</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h4>Soft Skills</h4>
+        <div class="pill-row">
+          <span class="pill">Leadership</span><span class="pill">Analytical Thinking</span>
+          <span class="pill">Creative Problem Solving</span><span class="pill">Team Collaboration</span>
+          <span class="pill">Multilingual Proficiency</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num">04</span><h2>Education</h2></div>
+    <div class="edu-row">
+      <div><div class="edu-school">MPSTME, NMIMS University</div><div class="edu-detail">B.Tech Integrated Data Science · CGPA 3.97 / 4</div></div>
+      <div class="edu-year">2024 – 2027</div>
+    </div>
+    <div class="edu-row">
+      <div><div class="edu-school">MPSTME, NMIMS University</div><div class="edu-detail">Diploma, Computer Science · CGPA 3.97 / 4</div></div>
+      <div class="edu-year">2021 – 2024</div>
+    </div>
+    <div class="edu-row">
+      <div><div class="edu-school">Vibgyor High</div><div class="edu-detail">ICSE — 90.6%</div></div>
+      <div class="edu-year">2021</div>
+    </div>
+  </div>
+
+  <div class="wrap" style="margin-top:56px;">
+    <div class="section-head"><span class="section-num">05</span><h2>Certifications & Publications</h2></div>
+    <div class="entry">
+      <p>• Concours Romain Rolland French Competition — B2, National Level</p>
+      <p>• Microsoft Azure AI Essentials — LinkedIn Learning, 2025</p>
+    </div>
+  </div>
+</section>
+
+<section id="resume">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num">06</span><h2>Resume</h2></div>
+    <div class="resume-box">
+      <div class="left">
+        <h3>Download resume</h3>
+        <p>Full resume with education, projects, and experience — as a PDF.</p>
+      </div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a class="btn btn-primary" href="Chaitanya_Thakur_Resume.pdf" target="_blank" download>Download resume</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="eyebrow-row">
+      <span class="section-num">07 · Contact</span>
+      <span class="tag">open to work · internships</span>
+    </div>
+    <div class="contact-headline">Let's <span class="accent">Connect</span> </div>
+    <div class="contact-links">
+      <a class="contact-email" href="mailto:chaitanya.thakur.dev@gmail.com">chaitanya.thakur.dev@gmail.com</a>
+      <a class="contact-pill" href="https://www.linkedin.com/in/chaitanya-thakur-417777346/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.58c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.11 20.45H3.55V9h3.56v11.45z"/></svg>
+        LinkedIn
+      </a>
+      <a class="contact-pill" href="https://github.com/chaitanyathakur14" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.21-3.37-1.21-.46-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.32 9.32 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Built by Chaitanya Thakur · <a href="https://github.com/chaitanyathakur14" target="_blank">github.com/chaitanyathakur14</a> · <a href="https://www.linkedin.com/in/chaitanya-thakur-417777346/" target="_blank">LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+// ---------- theme toggle ----------
+(function(){
+  const root = document.documentElement;
+  const toggle = document.getElementById('themeToggle');
+  const icon = document.getElementById('themeIcon');
+
+  const sun = '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/>';
+  const moon = '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>';
+
+  function applyIcon(theme){
+    icon.innerHTML = theme === 'light' ? moon : sun;
+  }
+
+  let saved;
+  try { saved = localStorage.getItem('ct-theme'); } catch(e) { saved = null; }
+  const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+  const initial = saved || (prefersLight ? 'light' : 'dark');
+  root.setAttribute('data-theme', initial);
+  applyIcon(initial);
+
+  toggle.addEventListener('click', function(){
+    const current = root.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    applyIcon(next);
+    try { localStorage.setItem('ct-theme', next); } catch(e){}
+  });
+})();
+
+// ---------- ambient network backdrop ----------
+(function(){
+  const canvas = document.getElementById('netCanvas');
+  const ctx = canvas.getContext('2d');
+  let w,h,points=[];
+  function dotColor(){
+    return getComputedStyle(document.documentElement).getPropertyValue('--canvas-dot').trim() || '111,168,255';
+  }
+  function resize(){
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = document.body.scrollHeight;
+    canvas.style.height = h+'px';
+  }
+  function init(){
+    resize();
+    points = [];
+    const count = Math.floor((w*h)/45000);
+    for(let i=0;i<count;i++){
+      points.push({
+        x: Math.random()*w, y: Math.random()*h,
+        vx:(Math.random()-0.5)*0.15, vy:(Math.random()-0.5)*0.15
+      });
+    }
+  }
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    const c = dotColor();
+    ctx.fillStyle = 'rgba('+c+',0.55)';
+    for(const p of points){
+      p.x += p.vx; p.y += p.vy;
+      if(p.x<0||p.x>w) p.vx*=-1;
+      if(p.y<0||p.y>h) p.vy*=-1;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,1.4,0,Math.PI*2);
+      ctx.fill();
+    }
+    for(let i=0;i<points.length;i++){
+      for(let j=i+1;j<points.length;j++){
+        const dx=points[i].x-points[j].x, dy=points[i].y-points[j].y;
+        const d = Math.sqrt(dx*dx+dy*dy);
+        if(d<110){
+          ctx.strokeStyle = 'rgba('+c+','+(0.14*(1-d/110))+')';
+          ctx.beginPath();
+          ctx.moveTo(points[i].x,points[i].y);
+          ctx.lineTo(points[j].x,points[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.addEventListener('resize', ()=>{resize();});
+  init();
+  if(!reduce){ draw(); } else { ctx.clearRect(0,0,w,h); }
+})();
+</script>
+
+</body>
+</html>
